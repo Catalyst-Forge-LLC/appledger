@@ -22,7 +22,7 @@ export default defineFilepressConfig({
     { label: "GitHub", href: github, icon: "github" },
     { label: "ForgeTrail", href: "https://forgetrail.dev" },
     { label: "xFacts", href: "https://xfacts.dev" },
-    { label: "Catalyst Forge", href: "https://catalystforge.com" },
+    { label: "Catalyst Forge", href: "https://catalystforge.com/tools/" },
   ],
   paths: [{ url: "/docs", dir: "docs/dist" }],
 });

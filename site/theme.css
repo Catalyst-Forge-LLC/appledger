@@ -186,6 +186,47 @@ main.wrap > .home-with-rail:has(.stage) { display: block !important; }
 .prose .comparison-scroll { overflow-x: auto; }
 @media (max-width: 48rem) { .prose > table { display: block; overflow-x: auto; } }
 
+/* Demo controls. A picker chooses the example and a switch changes its state. Both sit on the
+ * demo they control, and neither is shaped like the main button. */
+.stage .demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.stage .picker { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.0625rem; font-weight: 600; }
+.stage .picker select {
+	min-height: 48px; max-width: 100%; padding: 0 2.5rem 0 0.9rem; border: 2px solid currentColor; border-radius: var(--cta-radius, 6px);
+	background: transparent linear-gradient(45deg, transparent 50%, currentColor 50% 60%, transparent 60%) no-repeat right 1.25rem center / 0.5rem 0.4rem;
+	background-image: linear-gradient(45deg, transparent 50%, currentColor 0), linear-gradient(-45deg, transparent 50%, currentColor 0);
+	background-position: right 1.4rem top 53%, right 1rem top 53%; background-size: 0.42rem 0.42rem; background-repeat: no-repeat;
+	color: inherit; font: inherit; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.stage .picker option { background: #fff; color: #111; }
+.stage .switch { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: calc(var(--cta-radius, 6px) + 4px); background: var(--switch, rgba(0, 0, 0, 0.24)); }
+.stage .switch button { min-height: 44px; padding: 0.3rem 1.1rem; border: 0; border-radius: var(--cta-radius, 6px); background: transparent; color: var(--switch-ink, inherit); font-size: 1.0625rem; font-weight: 600; line-height: 1.15; }
+.stage .switch button[aria-pressed='true'] { background: var(--switch-on, #fff); color: var(--switch-on-ink, #111); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+
+/* xFacts labels keep the width of a label. */
+.home-with-rail:has(.stage) > .xfacts-rail { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 24rem)) !important; }
+
+/* Phones: one row of navigation, tables that keep readable columns, labels you swipe through. */
+@media (max-width: 40rem) {
+	.site-header .wrap { padding-block: 0.8rem 0.5rem; }
+	.site-nav { gap: 0 1.1rem; font-size: 1rem; }
+	.site-nav .nav-github .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	.site-nav .nav-github { min-width: 32px; justify-content: flex-start; }
+	.site-footer .wrap, .site-footer .footer-end { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+	.site-footer :is(.footer-links, .footer-collections) { flex-wrap: wrap; gap: 0 1.25rem; justify-content: flex-start; }
+	.stage .demo-bar { align-items: stretch; }
+	.stage .demo-bar > * { flex: 1 1 100%; }
+	.stage .picker select { flex: 1; min-width: 0; }
+	.stage .switch { width: 100%; }
+	.prose pre, .prose pre code { font-size: 0.9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+	.prose pre { padding: 1rem; tab-size: 2; }
+	.prose :is(th, td) { padding-right: 1rem; }
+	.prose table:has(tr > :nth-child(4)) { display: block; overflow-x: auto; }
+	.prose table:has(tr > :nth-child(4)) :is(th, td) { min-width: 8.5rem; }
+	.prose table:has(tr > :nth-child(4)) :is(th, td):first-child { min-width: 7rem; }
+	.home-with-rail:has(.stage) > .xfacts-rail:has(> :nth-child(2)) { display: flex !important; flex-flow: row nowrap !important; gap: 0.9rem; width: 100% !important; padding: 0 var(--gutter) 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--gutter); }
+	.home-with-rail:has(.stage) > .xfacts-rail:has(> :nth-child(2)) > * { flex: 0 0 min(19rem, 84vw); scroll-snap-align: start; }
+}
+
 /* ---- This site only ---- */
 .site-header, .site-footer, .prose > .stage, .static-page:not(.home-page) > .page-header, .post-header, main.wrap > .hero:has(.hero-lede) { background: #5c1422 url('/art/oxblood.webp'); }
 
@@ -201,9 +242,9 @@ html body { font-size: 1.2rem; }
 .stage .cta { font-size: 1.375rem; font-weight: 400; }
 .stage .ask { align-self: stretch; margin-top: 0.875rem; padding-top: 1.5rem; border-top: 2px solid #e7c069; display: flex; flex-direction: column; gap: 1rem; }
 .stage .ask h2 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 400; line-height: 1.12; }
-.stage .ask .pick { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.stage .ask button { flex: 1 1 10rem; min-height: 58px; padding: 0.4rem 1.1rem; border: 2px solid #e7c069; border-radius: 3px; background: transparent; color: #fbeedd; font-size: 1.3125rem; }
-.stage .ask [aria-pressed='true'] { background: #e7c069; color: #2d070e; }
+.stage { --switch: rgba(20, 0, 4, 0.55); --switch-on: #e7c069; --switch-on-ink: #2d070e; }
+.stage .switch { align-self: flex-start; }
+.stage .switch button { font-size: 1.2rem; font-weight: 400; }
 .stage .ask .say { min-height: 5.75rem; font-size: 1.3125rem; line-height: 1.4; }
 .stage .book { position: relative; flex: 0 1 auto; width: min(1010px, 68vw); margin: 4px -140px -170px -8px; container-type: inline-size; }
 .stage .book img { width: 100%; height: auto; filter: drop-shadow(0 34px 30px rgba(20, 0, 4, 0.6)); }
@@ -214,7 +255,7 @@ html body { font-size: 1.2rem; }
 .stage .recto { left: 58.6%; top: 12.4%; width: 28%; transform: matrix(0.988, 0.156, -0.19, 0.98, 0, 0); }
 .stage[data-scene='blank'] .page { visibility: hidden; }
 .stage[data-scene='blank'] .page p { opacity: 0; }
-@media (max-width: 62rem) { .stage { min-height: 0; padding-right: var(--gutter) !important; } .stage .copy { flex-basis: 100%; padding: 1.5rem 0 0; } .stage .book { width: 128%; margin: 0 -28% -34% -6%; } .stage .ask .say { min-height: 7rem; } }
+@media (max-width: 62rem) { .stage { min-height: 0; padding-right: var(--gutter) !important; } .stage .copy { flex-basis: 100%; padding: 1.5rem 0 0; } .stage .book { width: 128%; margin: 0 -28% -34% -6%; } .stage .ask .say { min-height: 7rem; } .stage .switch { align-self: stretch; } }
 @media (max-width: 74.99rem) { .prose > .stage { background-image: linear-gradient(rgba(30, 0, 6, 0), rgba(30, 0, 6, 0.4)), url('/art/oxblood.webp'); } }
 
 /* Wide screens: the header sits on the opening scene, so its material runs to the top edge. */

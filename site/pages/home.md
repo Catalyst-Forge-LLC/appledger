@@ -11,10 +11,7 @@ order: 0
 <a class="cta" href="/docs/quickstart">Create a first ledger</a>
 <div class="ask">
 <h2>A new session asks: why is there no database?</h2>
-<div class="pick" role="group" aria-label="With or without a ledger">
-<button type="button" data-set="blank" aria-pressed="false">No ledger</button>
-<button type="button" data-set="open" aria-pressed="true">Open the ledger</button>
-</div>
+<div class="switch" role="group" aria-label="With or without a ledger"><button type="button" data-set="blank" aria-pressed="false">Without a ledger</button><button type="button" data-set="open" aria-pressed="true">With AppLedger</button></div>
 <div class="say" aria-live="polite">
 <p data-when="open">“Local files were chosen for the small offline scope. Before proposing a database, check whether that scope has changed.”</p>
 <p data-when="blank" hidden>The page is blank. The reason is gone, so the decision is open again.</p>
