@@ -9,11 +9,10 @@ export default defineFilepressConfig({
   author: "Catalyst Forge LLC",
   tagline: "The application, written down.",
   lede: "Text record and CLI for application context",
-  logo: "/logo.png",
-  ogImage: "/logo.png",
+  logo: null,
+  ogImage: "/og.png",
   homePage: "home",
   nav: [
-    { label: "Home", href: "/" },
     { label: "Docs", href: "/docs" },
     { label: "GitHub", href: github, icon: "github" },
   ],

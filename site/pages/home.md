@@ -4,7 +4,38 @@ description: "When a new agent session loses the reasons behind your code, AppLe
 order: 0
 ---
 
-<section class="value-hero" aria-label="AppLedger overview"><div class="value-intro"><p class="value-kind">Text record and CLI for application context</p><h1>Keep the decisions your next session will need.</h1><p class="value-lede">When a new agent session loses the reasons behind your code, AppLedger gives it a record to read. Keep purpose, decisions, structure, and evidence in portable files beside the application.</p><div class="cta-row"><a class="cta cta-primary" href="/docs/quickstart">Create a first ledger</a><a class="cta cta-secondary" href="#a-small-example">See a small example</a></div><p class="value-limit">The ledger needs curation. Records can be incomplete, disputed, or stale.</p></div><figure class="value-proof"><figcaption>Illustrative example</figcaption><p><strong>Starting point</strong><br>A fresh session asks why the app has no database.</p><div class="value-result"><p><strong>What you get</strong><br>Decision: use local files for the initial scope. Rationale: a small offline tool. Rejected alternative: a hosted database.</p></div><p>The next session can read the reason before reopening the decision.</p><p class="value-note">Synthetic example from the minimal ledger.</p></figure></section>
+<section class="stage" data-scene="open" aria-label="AppLedger overview">
+<div class="copy">
+<h1>Keep the decisions your next session will need.</h1>
+<p class="lede">When a new agent session loses the reasons behind your code, AppLedger gives it a record to read: purpose, decisions, structure, and evidence, in plain files beside the app.</p>
+<a class="cta" href="/docs/quickstart">Create a first ledger</a>
+<div class="ask">
+<h2>A new session asks: why is there no database?</h2>
+<div class="pick" role="group" aria-label="With or without a ledger">
+<button type="button" data-set="blank" aria-pressed="false">No ledger</button>
+<button type="button" data-set="open" aria-pressed="true">Open the ledger</button>
+</div>
+<div class="say" aria-live="polite">
+<p data-when="open">“Local files were chosen for the small offline scope. Before proposing a database, check whether that scope has changed.”</p>
+<p data-when="blank" hidden>The page is blank. The reason is gone, so the decision is open again.</p>
+</div>
+</div>
+</div>
+<div class="book">
+<img src="/art/ledger.webp" alt="" width="1273" height="1332">
+<div class="page verso">
+<p><b>Decision</b>Keep notes in local files</p>
+<p><b>Status</b>Accepted</p>
+<p><b>Decided by</b>The scenario owner</p>
+</div>
+<div class="page recto">
+<p><b>Why</b>The brief calls for a small offline tool</p>
+<p><b>Turned down</b>A hosted database</p>
+</div>
+</div>
+</section>
+
+The ledger needs curation. Records can be incomplete, disputed, or stale. The entry above is a synthetic example from the [minimal ledger](#a-small-example).
 
 ## One system, three parts
 
@@ -44,3 +75,5 @@ The record preserves the choice and its reason across sessions. It declares the 
 - [xFacts](/docs/xfacts) for what each adapter does and does not do
 - [Reference](/docs/reference) for record kinds
 - [Conformance](/docs/conformance) for honest limits
+
+<script src="/scene.js" defer></script>
